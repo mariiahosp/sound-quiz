@@ -15,6 +15,7 @@ import {
   withTimer,
 } from "../utils/gameLogic";
 import { loadSession, saveSession } from "../utils/storage";
+import { playCountdownTick, playTimeUp, primeTimerAudio, resetTimerCues } from "../utils/timerSounds";
 import { useCountdown } from "./useTimer";
 
 export function useGameSession() {
@@ -35,6 +36,19 @@ export function useGameSession() {
     onTick,
   );
 
+  useEffect(() => {
+    if (session.timerSetting === null || session.currentWordId === null) return;
+
+    if (session.phase === "timeout") {
+      playTimeUp(session.currentWordId, session.roundsPlayed);
+      return;
+    }
+
+    if (session.phase !== "revealed" || session.remainingSeconds === null) return;
+    if (session.remainingSeconds < 1 || session.remainingSeconds > 5) return;
+    playCountdownTick(session.currentWordId, session.roundsPlayed, session.remainingSeconds);
+  }, [session.phase, session.remainingSeconds, session.currentWordId, session.roundsPlayed, session.timerSetting]);
+
   const update = useCallback((recipe: (current: GameSession) => GameSession) => {
     setSession((current) => recipe(current));
   }, []);
@@ -43,16 +57,27 @@ export function useGameSession() {
     session,
     setDifficulty: (difficulty: DifficultySetting) => update((current) => withDifficulty(current, difficulty)),
     setTimer: (timerSetting: TimerSetting) => update((current) => withTimer(current, timerSetting)),
-    startGame: () =>
-      update((current) => createNewSession(current.difficulty, current.timerSetting)),
+    startGame: () => {
+      resetTimerCues();
+      update((current) => createNewSession(current.difficulty, current.timerSetting));
+    },
     confirmReady: () => update(readySession),
-    revealWord: () => update(revealSession),
+    revealWord: () => {
+      primeTimerAudio();
+      update(revealSession);
+    },
     markGuessed: () => update(guessSession),
     markSkipped: () => update(skipSession),
     nextRound: () => update(nextRoundSession),
     abandonWord: () => update(abandonWordSession),
     endGame: () => update(endSession),
-    newGame: () => update(resetToHome),
-    restart: () => update((current) => createNewSession(current.difficulty, current.timerSetting)),
+    newGame: () => {
+      resetTimerCues();
+      update(resetToHome);
+    },
+    restart: () => {
+      resetTimerCues();
+      update((current) => createNewSession(current.difficulty, current.timerSetting));
+    },
   };
 }
