@@ -243,6 +243,38 @@ Display these statistics on a simple results screen when the player ends the gam
 
 Do not overcomplicate scoring or introduce team management.
 
+### 3.9. Game Session Persistence (Progress Saving)
+
+The application must automatically save and restore the current game session using `localStorage`.
+
+The goal is to prevent players from losing their progress if they accidentally refresh the page, close the browser tab, or reopen the application.
+
+Requirements:
+
+- Automatically save the current game session after every relevant state change.
+- Persist the following information:
+  - Current game session status.
+  - Current word ID.
+  - List of already used word IDs.
+  - Total rounds played.
+  - Correctly guessed words.
+  - Skipped words.
+  - Words that ran out of time.
+  - Selected difficulty.
+  - Selected timer duration.
+  - Remaining timer value, when applicable.
+- Restore the active game session when the application is reopened or the page is refreshed.
+- Do not reset statistics or used words when restoring an existing session.
+- Never reveal the secret word automatically after restoring a session.
+- After restoring an active session, always display the privacy/pass-the-phone screen first.
+- Require the player to explicitly confirm readiness before revealing the current word again.
+- If a session has already been completed, display the results screen instead of restoring an active game.
+- Starting a new game must create a fresh session and reset the previous session's statistics and used-word history.
+- Handle missing, invalid, or corrupted localStorage data gracefully without crashing the application.
+- Do not use a backend, database, or external storage service.
+
+Important: Session persistence must not compromise the privacy mechanism. The secret word must never become visible automatically after a page reload or application restart.
+
 ## 4. Design and User Experience
 
 Create a modern, friendly, playful interface.
