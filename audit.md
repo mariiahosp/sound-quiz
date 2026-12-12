@@ -205,7 +205,7 @@ Example:
 
 ### 3.6. Word Quality Requirements
 
-This is especially important.
+This is especially important..
 
 The game is based on explaining words through sounds only, so not every random word is suitable.
 
