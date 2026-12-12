@@ -12,7 +12,8 @@ export default function App() {
   const roundNumber =
     session.phase === "timeout" ? session.roundsPlayed : session.roundsPlayed + 1;
   const wordIsVisible = session.phase === "revealed" || session.phase === "timeout";
-  const currentWord = wordIsVisible ? findWord(session.currentWordId) : null;
+  const showCategory = wordIsVisible || session.phase === "playing";
+  const currentEntry = showCategory ? findWord(session.currentWordId) : null;
 
   return (
     <div className="app">
@@ -40,8 +41,8 @@ export default function App() {
             key={session.phase}
             phase={session.phase}
             roundNumber={roundNumber}
-            category={currentWord?.category ?? null}
-            word={currentWord?.word ?? null}
+            category={currentEntry?.category ?? null}
+            word={wordIsVisible ? (currentEntry?.word ?? null) : null}
             remainingSeconds={session.remainingSeconds}
             timerSetting={session.timerSetting}
             onReveal={game.revealWord}

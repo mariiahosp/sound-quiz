@@ -40,8 +40,9 @@ export function GamePage({
         <>
           <div className="hidden-card">
             <EyeOff aria-hidden="true" size={36} />
+            {category && <p className="category category-preview">{category}</p>}
             <h1>Слово скрыто</h1>
-            <p>Открой его, когда будешь готов объяснять.</p>
+            <p>Категория уже известна. Открой слово, когда будешь готов объяснять.</p>
           </div>
           {timerSetting !== null && <p className="hint">Таймер стартует, когда откроешь слово.</p>}
           <div className="actions">

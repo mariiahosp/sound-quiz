@@ -219,6 +219,10 @@ h1 {
   color: var(--secondary);
 }
 
+.category-preview {
+  font-size: 1.45rem;
+}
+
 .secret-word {
   font-size: clamp(2.1rem, 10vw, 3.3rem);
   line-height: 1.05;

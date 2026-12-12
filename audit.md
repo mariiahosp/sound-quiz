@@ -101,6 +101,8 @@ Provide the following controls:
 
 Important: The secret word must NOT be visible before the player explicitly chooses to reveal it.
 
+On the hidden-word screen, before "Відкрити слово", show the category so the player knows it before the explanation starts. Keep the word itself hidden. The privacy screen still hides both the category and the word.
+
 When the player finishes their turn, allow them to hide the word before passing the phone to another player.
 
 ### 3.3. Privacy / Pass-the-Phone Mechanism
