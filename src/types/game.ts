@@ -33,4 +33,6 @@ export interface GameSession {
   timedOut: number;
   remainingSeconds: number | null;
   roundResolved: boolean;
+  /** True when the next player must explain the word the previous player did not get guessed. */
+  repeatingWord: boolean;
 }

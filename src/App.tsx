@@ -9,7 +9,8 @@ import { ResultsPage } from "./pages/ResultsPage";
 export default function App() {
   const game = useGameSession();
   const { session } = game;
-  const roundNumber = session.roundsPlayed + 1;
+  const roundNumber =
+    session.phase === "timeout" ? session.roundsPlayed : session.roundsPlayed + 1;
   const wordIsVisible = session.phase === "revealed" || session.phase === "timeout";
   const currentWord = wordIsVisible ? findWord(session.currentWordId) : null;
 
@@ -26,7 +27,13 @@ export default function App() {
           />
         )}
         {session.phase === "privacy" && (
-          <PrivacyScreen roundNumber={roundNumber} onReady={game.confirmReady} onEnd={game.endGame} />
+          <PrivacyScreen
+            roundNumber={roundNumber}
+            repeatingWord={session.repeatingWord}
+            onReady={game.confirmReady}
+            onAbandon={game.abandonWord}
+            onEnd={game.endGame}
+          />
         )}
         {(session.phase === "playing" || session.phase === "revealed" || session.phase === "timeout") && (
           <GamePage

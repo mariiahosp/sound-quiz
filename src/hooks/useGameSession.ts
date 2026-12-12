@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { DifficultySetting, GameSession, TimerSetting } from "../types/game";
 import {
   applyTimerTick,
+  abandonWordSession,
   createNewSession,
   endSession,
   guessSession,
@@ -49,6 +50,7 @@ export function useGameSession() {
     markGuessed: () => update(guessSession),
     markSkipped: () => update(skipSession),
     nextRound: () => update(nextRoundSession),
+    abandonWord: () => update(abandonWordSession),
     endGame: () => update(endSession),
     newGame: () => update(resetToHome),
     restart: () => update((current) => createNewSession(current.difficulty, current.timerSetting)),

@@ -96,8 +96,8 @@ The player must explain the word using sounds only.
 Provide the following controls:
 - "Відкрити слово" — reveal the secret word.
 - "Вгадав!" — mark the word as guessed.
-- "Пропустити" — skip the current word.
-- "Наступний раунд" — move to the next round.
+- "Пропустити" — the current player did not get the word guessed. The same word passes to the next player.
+- "Наступний раунд" — after the timer runs out, pass the same unguessed word to the next player.
 
 Important: The secret word must NOT be visible before the player explicitly chooses to reveal it.
 
@@ -132,7 +132,7 @@ Requirements:
 - Display the remaining time clearly.
 - Visually highlight the final 10 seconds.
 - When time reaches zero, show a clear indication that the round is over.
-- Allow the player to continue to the next round.
+- Allow the player to continue. The same word stays for the next player, because it was not guessed.
 - Clean up timer intervals when the component unmounts or the round changes.
 
 When "No timer" is selected, do not display a countdown.
@@ -221,15 +221,18 @@ Follow these rules when creating the dataset:
 
 Do not generate words dynamically during gameplay. All words must be prepared in advance and stored locally.
 
-### 3.7. No Repeated Words
+### 3.7. Word Tracking
 
 Implement word tracking.
 
 Requirements:
-- Do not repeat words during one game session.
-- When all words for the selected difficulty have been used, show a message explaining that the words have run out.
+- A new word is chosen only after the current word is guessed.
+- If the player skips the word, or the timer runs out before anyone guesses it, the next player must explain the same word.
+- The privacy screen may say that the word was not guessed, but it must still hide the word itself.
+- On that screen, offer "Пропустить слово". It retires the word with no score for anyone and selects a different word, which stays hidden until the next player is ready.
+- Once a word has been guessed, do not show it again in that session.
+- When every word for the selected difficulty has been guessed, show a message explaining that the words have run out.
 - Offer the option to restart the game with a fresh randomized word order.
-- Do not allow the same word to appear twice in a single session.
 
 ### 3.8. Game Statistics
 
@@ -350,7 +353,7 @@ You may adjust the structure if there is a clear reason.
 - No user registration.
 - No external word-generation services.
 - Ensure random word selection is fair.
-- Avoid repeating words within a session.
+- Choose a new word only after the current one is guessed. Keep the same word for the next player when it was skipped or timed out.
 - Make sure the timer does not continue running after the round ends.
 - Handle edge cases, such as running out of available words.
 - Keep game state predictable and easy to maintain.
@@ -365,7 +368,7 @@ After implementation:
 2. Verify that TypeScript has no errors.
 3. Verify that all game flows work correctly.
 4. Verify that the timer behaves correctly.
-5. Verify that words are not repeated within a session.
+5. Verify that a guessed word does not return, and that a skipped or timed-out word stays for the next player.
 6. Verify that the privacy screen hides the secret word.
 7. Verify mobile responsiveness.
 8. Provide a short README with installation and startup instructions.

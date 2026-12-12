@@ -57,7 +57,11 @@ changed without approval:
     privacy/pass-the-phone screen.
 6.  The next word must not be visible on that privacy screen or before
     the next player confirms readiness.
-7.  Words must not repeat during one game session.
+7.  A guessed word must not appear again in the same session. If the
+    current player skips the word or the time runs out before it is
+    guessed, the next player explains that same word. On that pass-the-phone
+    screen the group can press "Пропустить слово" to retire the word with
+    no score and draw a different hidden word.
 8.  Words are selected locally from the prepared dataset.
 9.  Difficulty options are Easy, Medium, Hard, and All levels.
 10. Timer options are 30, 45, 60 seconds, and No timer.
@@ -181,7 +185,8 @@ After changing code:
 3.  Test the affected gameplay flow, including relevant edge cases.
 4.  Check that the secret word is hidden at the correct times.
 5.  Check that the timer stops and resets correctly.
-6.  Check that words do not repeat within a session.
+6.  Check that a guessed word does not return, and that a skipped or
+    timed-out word stays for the next player.
 7.  Report what changed and which checks were run.
 8.  Be honest about anything that could not be tested.
 

@@ -92,6 +92,7 @@ export function parseSession(value: unknown): GameSession | null {
     timedOut,
     remainingSeconds,
     roundResolved: value.roundResolved,
+    repeatingWord: value.repeatingWord === true,
   };
 }
 
@@ -138,6 +139,7 @@ export function normalizeRestored(session: GameSession): GameSession {
   let currentWordId =
     session.currentWordId !== null && findWord(session.currentWordId) ? session.currentWordId : null;
   let nextUsed = usedWordIds;
+  let repeatingWord = session.repeatingWord;
   if (currentWordId && !nextUsed.includes(currentWordId)) {
     nextUsed = [...nextUsed, currentWordId];
   }
@@ -153,11 +155,13 @@ export function normalizeRestored(session: GameSession): GameSession {
         currentWordId: null,
         remainingSeconds: null,
         usedWordIds: nextUsed,
+        repeatingWord: false,
       };
     }
     currentWordId = picked.id;
     nextUsed = [...nextUsed, picked.id];
     remainingSeconds = null;
+    repeatingWord = false;
   }
 
   return {
@@ -168,6 +172,7 @@ export function normalizeRestored(session: GameSession): GameSession {
     currentWordId,
     usedWordIds: nextUsed,
     remainingSeconds,
+    repeatingWord,
   };
 }
 

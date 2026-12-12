@@ -12,6 +12,7 @@
   --secondary-strong: #18584e;
   --danger: #9f1d2a;
   --danger-bg: #fde8e6;
+  --warning: #8a4b12;
   --warning-bg: #fff0dc;
   --shadow: 0 16px 40px rgba(90, 52, 24, 0.08);
   --radius: 24px;
@@ -252,19 +253,29 @@ h1 {
   color: var(--danger);
 }
 
-.timer-note,
-.banner {
+.timer-note {
   font-weight: 800;
 }
 
-.banner {
+.banner,
+.note {
   margin: 0;
   padding: 12px 14px;
   border-radius: 16px;
   text-align: center;
+  font-weight: 800;
+}
+
+.banner {
   color: var(--danger);
   background: var(--danger-bg);
   border: 2px solid var(--danger);
+}
+
+.note {
+  background: var(--warning-bg);
+  border: 2px solid #c9842a;
+  color: var(--warning);
 }
 
 .stats {

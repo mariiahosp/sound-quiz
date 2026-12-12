@@ -16,6 +16,7 @@ export function defaultSession(): GameSession {
     timedOut: 0,
     remainingSeconds: null,
     roundResolved: false,
+    repeatingWord: false,
   };
 }
 
@@ -54,6 +55,7 @@ export function advanceSession(session: GameSession): GameSession {
       active: true,
       currentWordId: null,
       remainingSeconds: null,
+      repeatingWord: false,
     };
   }
 
@@ -65,6 +67,22 @@ export function advanceSession(session: GameSession): GameSession {
     usedWordIds: [...session.usedWordIds, next.id],
     remainingSeconds: null,
     roundResolved: false,
+    repeatingWord: false,
+  };
+}
+
+function handOffSameWord(session: GameSession): GameSession {
+  if (!session.currentWordId || !findWord(session.currentWordId)) {
+    return advanceSession(session);
+  }
+
+  return {
+    ...session,
+    phase: "privacy",
+    active: true,
+    remainingSeconds: null,
+    roundResolved: false,
+    repeatingWord: true,
   };
 }
 
@@ -113,29 +131,35 @@ export function applyTimerTick(session: GameSession, seconds: number): GameSessi
   return withTimeout(session);
 }
 
-function resolveRound(session: GameSession, outcome: "guessed" | "skipped"): GameSession {
+export function guessSession(session: GameSession): GameSession {
   if (session.phase !== "revealed" || session.roundResolved) return session;
   return advanceSession({
     ...session,
     roundResolved: true,
     roundsPlayed: session.roundsPlayed + 1,
-    guessed: session.guessed + (outcome === "guessed" ? 1 : 0),
-    skipped: session.skipped + (outcome === "skipped" ? 1 : 0),
+    guessed: session.guessed + 1,
   });
 }
 
-export function guessSession(session: GameSession): GameSession {
-  return resolveRound(session, "guessed");
-}
-
 export function skipSession(session: GameSession): GameSession {
-  return resolveRound(session, "skipped");
+  if (session.phase !== "revealed" || session.roundResolved) return session;
+  return handOffSameWord({
+    ...session,
+    roundsPlayed: session.roundsPlayed + 1,
+    skipped: session.skipped + 1,
+  });
 }
 
 export function nextRoundSession(session: GameSession): GameSession {
-  if (session.phase === "timeout") return advanceSession(session);
+  if (session.phase === "timeout") return handOffSameWord(session);
   if (session.phase === "revealed" && !findWord(session.currentWordId)) return advanceSession(session);
   return session;
+}
+
+/** Retire an unguessed word. Nobody scores it, and the next word stays hidden. */
+export function abandonWordSession(session: GameSession): GameSession {
+  if (session.phase !== "privacy" || !session.repeatingWord) return session;
+  return advanceSession(session);
 }
 
 export function endSession(session: GameSession): GameSession {
