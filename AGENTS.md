@@ -7,7 +7,7 @@ significant change.
 
 ## 1. Project Purpose
 
-Sound It! is a small, mobile-first, Ukrainian-language party game.
+Sound It! is a small, mobile-first, Russian-language party game.
 
 One player sees a secret word and explains it using sounds only. Other
 players guess the word. The app is designed primarily for a group
@@ -48,7 +48,7 @@ be bundled locally.
 The following rules are part of the intended product and must not be
 changed without approval:
 
-1.  The entire user interface is in Ukrainian.
+1.  The entire user interface is in Russian.
 2.  The app name is **Sound It!**.
 3.  The game is played on one shared device.
 4.  A secret word is hidden until the current player explicitly reveals
@@ -74,7 +74,7 @@ The word dataset is a core part of the game.
 
 ### AI may
 
--   Suggest new Ukrainian words and categories.
+-   Suggest new Russian words and categories.
 -   Assign difficulty levels.
 -   Identify duplicates and near-duplicates.
 -   Review words for suitability for sound-only explanations.
@@ -101,7 +101,7 @@ dataset is better than a large low-quality one.
 
 Before adding or replacing a large batch of words, validate: - Unique
 IDs. - Duplicate word values. - Valid categories. - Valid difficulty
-values. - Ukrainian spelling. - Suitability for a family game.
+values. - Russian spelling. - Suitability for a family game.
 
 ## 5. Code Quality Rules
 
@@ -125,7 +125,7 @@ values. - Ukrainian spelling. - Suitability for a family game.
 
 ## 6. UI and UX Rules
 
--   All user-facing text must be Ukrainian.
+-   All user-facing text must be Russian.
 -   Design mobile-first; the primary use case is a phone passed between
     players.
 -   Keep the secret word visually prominent.
