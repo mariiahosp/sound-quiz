@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sound It!">
+  <rect width="32" height="32" rx="8" fill="#E15A2D"/>
+  <path fill="#FFFAF6" d="M7.5 13h4.4L17.8 8v16l-5.9-5H7.5z"/>
+  <path
+    fill="none"
+    stroke="#FFFAF6"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    d="M21 11.2a6.4 6.4 0 0 1 0 9.6"
+  />
+  <path
+    fill="none"
+    stroke="#FFFAF6"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    d="M23.6 8.6a10 10 0 0 1 0 14.8"
+  />
+</svg>
